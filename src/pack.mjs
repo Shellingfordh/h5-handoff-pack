@@ -134,7 +134,7 @@ function obfuscate(code) {
 function shouldObfuscateScript(openTag, code) {
   if (!code.trim()) return false;
   const type = attr(openTag, 'type').toLowerCase();
-  if (!type || type === 'text/javascript' || type === 'application/javascript' || type === 'module') return true;
+  if (!type || type === 'text/javascript' || type === 'application/javascript') return true;
   return false;
 }
 
@@ -295,6 +295,7 @@ export function packFile(inputPath, outputPath) {
   const absIn = path.resolve(inputPath);
   const source = fs.readFileSync(absIn, 'utf8');
   const result = packHtml(source, { baseDir: path.dirname(absIn) });
+  fs.mkdirSync(path.dirname(path.resolve(outputPath)), { recursive: true });
   fs.writeFileSync(outputPath, result.packed);
   return {
     inputPath: absIn,

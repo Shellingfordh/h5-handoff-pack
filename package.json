@@ -1,7 +1,7 @@
 {
   "name": "h5-handoff-pack",
   "version": "1.0.0",
-  "private": true,
+  "license": "MIT",
   "description": "Pack a single H5 file before handoff so casual edits are harder.",
   "type": "module",
   "bin": {

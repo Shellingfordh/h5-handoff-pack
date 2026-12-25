@@ -32,8 +32,14 @@ node ./bin/h5-pack.mjs /path/to/demo.html --in-place
 
 以后要改功能，改原始 H5，再重新打包。不要直接改打包后的文件。
 
+`type="module"` 的脚本会原样保留，避免拆坏 `import` / `export`。
+
 ## 限制
 
 - 输入应是你自己的页面。
 - 远程图片、远程脚本会保留链接，不会下载进文件。
 - 打包后的文件仍然能被解开。不要把本仓库和原始 H5 一起交给对方。
+
+## License
+
+MIT

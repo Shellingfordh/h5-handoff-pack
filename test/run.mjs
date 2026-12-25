@@ -8,7 +8,7 @@ import { packFile, packHtml } from '../src/pack.mjs';
 const root = path.dirname(fileURLToPath(import.meta.url));
 const fixture = path.join(root, '..', 'fixtures', 'demo.html');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'h5-pack-'));
-const output = path.join(tmp, 'demo.packed.html');
+const output = path.join(tmp, 'nested', 'demo.packed.html');
 
 const result = packFile(fixture, output);
 const packed = fs.readFileSync(output, 'utf8');
@@ -24,5 +24,11 @@ const jquery = packHtml(`<!DOCTYPE html><html><body><script>
 function ping(){ return window.$ ? 'jq' : 'no'; }
 </script></body></html>`);
 assert.equal(jquery.rebuilt.includes('function ping'), true);
+
+const modulePage = packHtml(`<!DOCTYPE html><html><body><script type="module">
+import { x } from './x.js';
+console.log(x);
+</script></body></html>`);
+assert.equal(modulePage.rebuilt.includes("from './x.js'"), true);
 
 console.log('ok', { packedBytes: result.packedBytes, output });
