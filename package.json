@@ -1,0 +1,20 @@
+{
+  "name": "h5-handoff-pack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pack a single H5 file before handoff so casual edits are harder.",
+  "type": "module",
+  "bin": {
+    "h5-pack": "./bin/h5-pack.mjs"
+  },
+  "scripts": {
+    "pack": "node ./bin/h5-pack.mjs",
+    "test": "node ./test/run.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "javascript-obfuscator": "4.1.1"
+  }
+}
