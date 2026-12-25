@@ -16,18 +16,27 @@
 
 本工具会：内联本地 CSS/JS/图片、混淆内联脚本、把整页收成打开后才还原的载荷，并在载荷被改过后拒绝打开。
 
-## 使用
+## 一键打包
+
+本机需要 Node.js 18 或更高。不用先克隆，直接在任意目录执行：
 
 ```bash
-npm install
-node ./bin/h5-pack.mjs /path/to/demo.html
+npx --yes github:Shellingfordh/h5-handoff-pack /path/to/demo.html
 ```
 
-默认输出 `demo.packed.html`，不覆盖原文件。
+会在原文件旁边生成 `demo.packed.html`，不改原文件。
+
+已经克隆到本机时：
 
 ```bash
-node ./bin/h5-pack.mjs /path/to/demo.html -o /path/to/handoff.html
-node ./bin/h5-pack.mjs /path/to/demo.html --in-place
+./h5-pack /path/to/demo.html
+```
+
+第一次运行会自动安装依赖。也可以指定输出：
+
+```bash
+npx --yes github:Shellingfordh/h5-handoff-pack /path/to/demo.html -o /path/to/handoff.html
+./h5-pack /path/to/demo.html --in-place
 ```
 
 以后要改功能，改原始 H5，再重新打包。不要直接改打包后的文件。

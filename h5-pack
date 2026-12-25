@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+if [[ ! -d "$ROOT/node_modules/javascript-obfuscator" ]]; then
+  npm install --prefix "$ROOT" --omit=dev
+fi
+exec node "$ROOT/bin/h5-pack.mjs" "$@"

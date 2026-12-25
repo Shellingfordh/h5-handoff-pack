@@ -1,14 +1,22 @@
 {
   "name": "h5-handoff-pack",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "license": "MIT",
   "description": "Pack a single H5 file before handoff so casual edits are harder.",
   "type": "module",
   "bin": {
+    "h5-handoff-pack": "./bin/h5-pack.mjs",
     "h5-pack": "./bin/h5-pack.mjs"
   },
+  "files": [
+    "bin",
+    "src",
+    "h5-pack",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
-    "pack": "node ./bin/h5-pack.mjs",
+    "h5-pack": "node ./bin/h5-pack.mjs",
     "test": "node ./test/run.mjs"
   },
   "engines": {
@@ -16,5 +24,9 @@
   },
   "dependencies": {
     "javascript-obfuscator": "4.1.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Shellingfordh/h5-handoff-pack.git"
   }
 }
